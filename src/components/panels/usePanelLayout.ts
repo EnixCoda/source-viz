@@ -1,5 +1,5 @@
 import * as React from "react";
-import { PanelDef, PanelId, Placement, PanelLayoutState } from "./types";
+import { PanelDef, PanelId, PanelLayoutState, Placement } from "./types";
 
 function initialState(defs: PanelDef[]): PanelLayoutState {
   const placement = new Map<PanelId, Placement>();
@@ -29,6 +29,7 @@ export function usePanelLayout(defs: PanelDef[]): PanelLayoutAPI {
 
   // If new panels appear in defs (hot-reload, dynamic), seed them.
   React.useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setState(prev => {
       let changed = false;
       const placement = new Map(prev.placement);

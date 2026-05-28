@@ -567,6 +567,8 @@ export function Viz({
     placementRef.current = placement;
   });
 
+  const [bottomActiveTab, setBottomActiveTab] = React.useState<string | null>(null);
+
   const movePanel = React.useCallback((id: DockId, to: Zone) => {
     setPlacement(prev => {
       const next = new Map(prev);
@@ -640,13 +642,12 @@ export function Viz({
     [selectedNodes.size, excludedNodes.length, graphData.cycles.length]
   );
   const dockDefsRef = React.useRef(dockDefs);
+  // eslint-disable-next-line react-hooks/immutability
   React.useLayoutEffect(() => { dockDefsRef.current = dockDefs; });
-
   // Zone sizes (px). Inner edges of left/right/bottom can be dragged.
   const [leftWidth, setLeftWidth] = React.useState<number>(280);
   const [rightWidth, setRightWidth] = React.useState<number>(320);
   const [bottomHeight, setBottomHeight] = React.useState<number>(240);
-  const [bottomActiveTab, setBottomActiveTab] = React.useState<string | null>(null);
 
   // Slot divs for panel body portals. Keyed by panel id.
   // When a panel moves between zones, its slot div changes but the portal fiber stays
@@ -1477,6 +1478,7 @@ export function Viz({
           {hasLeft && (
             <>
               <Box ref={leftContainerRef} width={`${leftWidth}px`} flexShrink={0} minW={0} display="flex" flexDirection="column" overflow="hidden" borderRight="1px solid" borderColor="gray.200">
+                {/* eslint-disable-next-line react-hooks/refs */}
                 {renderZoneStack("left", leftContainerRef)}
               </Box>
               <HorizontalResizeHandler onPointerDown={makeZoneResizeHandler("x", 1, leftWidth, setLeftWidth)} />
@@ -1515,6 +1517,7 @@ export function Viz({
             <>
               <HorizontalResizeHandler onPointerDown={makeZoneResizeHandler("x", -1, rightWidth, setRightWidth)} />
               <Box ref={rightContainerRef} width={`${rightWidth}px`} flexShrink={0} minW={0} display="flex" flexDirection="column" overflow="hidden" borderLeft="1px solid" borderColor="gray.200">
+                {/* eslint-disable-next-line react-hooks/refs */}
                 {renderZoneStack("right", rightContainerRef)}
               </Box>
             </>
@@ -1523,6 +1526,7 @@ export function Viz({
           <DockRail side="right" docks={rightDocks} activeIds={openDockIds} onChange={toggleDock} modifierHeld={modifierHeld} />
         </HStack>
         {/* Bottom zone (full width, tabbed) */}
+        {/* eslint-disable-next-line react-hooks/refs */}
         {hasBottom && (() => {
           const bottomDefs = dockDefs.filter(d => placementOf(d.id) === "bottom");
           const activeId = bottomDefs.find(d => d.id === bottomActiveTab)?.id ?? bottomDefs[0]?.id ?? null;

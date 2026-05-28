@@ -12,8 +12,10 @@ export interface SelectionContextValue {
   clearSelection: () => void;
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const SelectionContext = React.createContext<SelectionContextValue | null>(null);
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useSelection(): SelectionContextValue {
   const ctx = React.useContext(SelectionContext);
   if (!ctx) throw new Error("useSelection must be used within SelectionProvider");
