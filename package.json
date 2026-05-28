@@ -35,7 +35,11 @@
     "source-viz": "tsx cli/index.ts",
     "build:cli": "tsup",
     "prepublishOnly": "npm run build:cli",
-    "verify-precache": "node scripts/verify-precache.cjs"
+    "verify-precache": "node scripts/verify-precache.cjs",
+    "prepare": "simple-git-hooks"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "pnpm lint"
   },
   "prettier": {
     "printWidth": 120
@@ -88,6 +92,7 @@
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.6.0",
     "happy-dom": "^20.9.0",
+    "simple-git-hooks": "^2.13.1",
     "tsup": "^8.5.1",
     "tsx": "^4.21.0",
     "typescript": "^6.0.3",
